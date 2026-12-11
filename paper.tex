@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A coefficient criterion and a sharp degree threshold for root concavity of elementary-symmetric sums},pdfauthor={Puniru},pdfsubject={Research note on AIM Problem 939}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pos}{\R_{>0}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{A coefficient criterion and a sharp degree threshold for root concavity of elementary-symmetric sums}
+\author{Puniru}
+\date{Version 1.0 --- 11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every pair of integers $1\le p\le n$ and every nonzero nonnegative coefficient sequence $a=(a_0,\ldots,a_p)$, we characterize concavity of $(\sum_{k=0}^p a_k\sigma_k)^{1/p}$ on the positive orthant: the sequence $\binom nk a_k/\binom pk$ must be log-concave with interval support. Necessity follows from a perspective argument and multi-affine differentiation; sufficiency is an application of existing Lorentzian theory. A self-contained normalized-Hessian proof of sufficiency is also included. We also explain the connection with existing Lorentzian polynomial theory. Consequently the diagonal-concavity implication of Lachaume holds for every allowed coefficient sequence exactly when $p\le3$. Starting from Kang's previously posted quartic counterexample, we give an explicit rational-coefficient family of counterexamples for every $n\ge p\ge4$, all of full degree and with strictly positive coefficients. The quartic counterexample is prior work; no worldwide priority claim is made for the strengthened classification.
+\end{abstract}
+
+\section{Statement and scope}
+Let $\sigma_k(x)=\sum_{S\subseteq\{1,\ldots,n\},\,|S|=k}\prod_{i\in S}x_i$, with $\sigma_0=1$. Throughout, $1\le p\le n$ are integers and $a_k\ge0$ are not all zero. Put
+\begin{equation}\label{eq:notation}
+ F_a(x)=\sum_{k=0}^p a_k\sigma_k(x),\quad
+ P_a(t)=\sum_{k=0}^p b_k t^k,\quad
+ b_k=\binom nk a_k,\quad c_k=\frac{b_k}{\binom pk}.
+\end{equation}
+Thus $P_a(t)=F_a(t,\ldots,t)$. The exponent $1/p$ is retained even when $a_p=0$. All roots below are the positive real roots on the open positive orthant. Both polynomials are positive there.
+The question in Lachaume's Conjecture 1 \cite{Lac17}, reproduced in AIM 939 \cite{AIM}, asks whether concavity of $P_a^{1/p}$ on $\pos$ implies concavity of $F_a^{1/p}$ on $\pos^n$. This is distinct from the sufficient real-rootedness condition in \cite[Theorem 2.7(d)]{Lac18}.
+
+\begin{theorem}[Coefficient criterion, T1]\label{thm:coeff}
+The following are equivalent:
+\begin{enumerate}
+\item $F_a^{1/p}$ is concave on $\pos^n$.
+\item The set $I=\{k: c_k>0\}$ is a nonempty interval of integers, and
+\begin{equation}\label{eq:lc}
+ c_k^2\ge c_{k-1}c_{k+1}\quad(1\le k\le p-1).
+\end{equation}
+\item The degree-$p$ homogenization
+\begin{equation}\label{eq:hom}
+ H(z,x)=\sum_{k=0}^p a_k z^{p-k}\sigma_k(x)
+\end{equation}
+is Lorentzian (with the usual convention that nonnegative homogeneous linear polynomials are Lorentzian).
+\end{enumerate}
+Equivalently, in (2) one may replace \eqref{eq:lc} by
+\begin{equation}\label{eq:orig}
+ a_k^2\ge \frac{(p-k+1)(n-k)}{(p-k)(n-k+1)}a_{k-1}a_{k+1},\qquad 1\le k\le p-1.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Order classification and explicit counterexamples, T2--T3]\label{thm:class}
+For a fixed pair $n,p$, the implication from diagonal to full root concavity holds for all allowed $a$ if and only if $p\le3$. If $n\ge p\ge4$, set
+\begin{equation}\label{eq:family}
+ P_p(t)=(1+8t+6t^2+8t^3+t^4)\left(1+\frac{t}{10p}\right)^{p-4},\qquad
+ a_k=\frac{[t^k]P_p(t)}{\binom nk}.
+\end{equation}
+Then every $a_k>0$, $\deg P_p=p$, $P_p^{1/p}$ is concave on $\pos$, and $F_a^{1/p}$ is not concave on $\pos^n$.
+\end{theorem}
+
+The proofs below are independent of any numerical search or computer certificate. Necessity is proved in Section~\ref{sec:necessity}. Section~\ref{sec:lorentzian} gives sufficiency and the equivalence with (3) using existing Lorentzian theory. Appendix~\ref{sec:spectral} gives a self-contained alternative proof of sufficiency, and Appendix~\ref{sec:direct} records a direct support and quadratic-derivative check.
+
+\section{Necessity by perspective and multi-affinity}\label{sec:necessity}
+For a positive $C^2$ function $f$ and a positive integer $d$, direct differentiation gives
+\begin{equation}\label{eq:hess}
+ \Hess(f^{1/d})=\frac{f^{1/d-2}}{d^2}
+ \big(d f\Hess f-(d-1)\nabla f\nabla f^T\big).
+\end{equation}
+Concavity on an open convex domain is equivalent to negative semidefiniteness of the Hessian everywhere. In one variable this becomes
+\begin{equation}\label{eq:univar}
+ (d-1)(f')^2-dff''\ge0.
+\end{equation}
+
+\begin{lemma}[Multi-affine degree descent]\label{lem:desc}
+Assume $F_a^{1/p}$ is concave. For $0\le r<p$, define
+\[
+ G_r(y)=\sum_{j=0}^{p-r}a_{r+j}\sigma_j(y),\qquad y\in\pos^{n-r}.
+\]
+Every nonzero $G_r$ has a concave $(p-r)$th root.
+\end{lemma}
+\begin{proof}
+First, if $f>0$ is concave, its perspective $(z,x)\mapsto zf(x/z)$ is concave for $z>0$: for two points, use the Jensen weights $\theta z_1/\bar z$ and $(1-\theta)z_2/\bar z$, where $\bar z=\theta z_1+(1-\theta)z_2$. Hence
+\[
+ H(z,x)^{1/p}=zF_a(x/z)^{1/p}
+\]
+is concave on $\pos^{n+1}$. Its positivity implies that $\log H$ is concave, by composition with the increasing concave logarithm.
+
+We use two elementary facts. If a polynomial $h=A+x_iB$ with nonnegative coefficients is log-concave on the positive orthant and $B\not\equiv0$, then
+\[
+ \lambda h(\ldots,x_i/\lambda,\ldots)=\lambda A+x_iB
+ \longrightarrow x_iB\qquad(\lambda\downarrow0).
+\]
+The left-hand side is log-concave for each $\lambda>0$. The limit is strictly positive at every point of the positive orthant, so its logarithmic Jensen inequalities pass to the limit. Restricting to $x_i=1$ shows that $B=\partial_i h$, which is independent of $x_i$, is log-concave in the remaining variables. Zero derivatives are simply omitted.
+
+Second, a positive degree-$d$ homogeneous log-concave function $h$, $d>0$, has a concave $d$th root. To see this, set $\alpha=h(u)^{1/d}$, $\beta=h(v)^{1/d}$, and $s=\theta\alpha+(1-\theta)\beta$. Apply log-concavity to $u/\alpha,v/\beta$, where $h=1$, with weights $\theta\alpha/s,(1-\theta)\beta/s$. It gives
+\[
+ h\left(\frac{\theta u+(1-\theta)v}{s}\right)\ge1.
+\]
+Homogeneity gives the desired root-concavity inequality. The reverse implication follows by composition with logarithm; this standard equivalence also appears in \cite[Example 1.2]{Gurvits}.
+
+Now $H$ is multi-affine in each $x_i$. Iterating the first fact in distinct $x$-variables shows that every nonzero $h_r=\partial_{x_1}\cdots\partial_{x_r}H$ is log-concave in $(z,x_{r+1},\ldots,x_n)$, homogeneous of degree $p-r$. The second fact gives root concavity of $h_r$. The slice $z=1$ is exactly $G_r$, proving the lemma. No derivative in $z$ is needed. In particular, symmetry and multi-affinity give
+\[
+ P_a^{(r)}(t)=(n)_rG_r(t,\ldots,t),\qquad
+ (n)_r=\frac{n!}{(n-r)!}>0,
+\]
+so all nonzero derivatives have their corresponding $1/(p-r)$ powers concave. This is the classical derivative-chain viewpoint of \cite[Proposition 2.7]{Gurvits}; coefficient inequalities and interval support are established directly below, including all zero-coefficient cases.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem \ref{thm:coeff}]
+Fix $1\le k\le p-1$, set $r=k-1$, $d=p-r\ge2$ and $m=n-r\ge d$. If $G_r\equiv0$, then $a_{k-1}=a_k=a_{k+1}=0$, and the desired inequality is trivial. Otherwise restrict Lemma \ref{lem:desc} to the diagonal:
+\[
+ R_r(t)=\sum_{j=0}^{d}\binom mj a_{r+j}t^j,\qquad R_r^{1/d}\text{ is concave on }\pos.
+\]
+Apply \eqref{eq:univar} and pass to $t\downarrow0$ in the polynomial inequality (not in the derivative of a potentially singular root). Since $R_r(0)=a_r$, $R'_r(0)=m a_{r+1}$ and $R''_r(0)=m(m-1)a_{r+2}$, we get
+\[
+ (d-1)m^2 a_{r+1}^2\ge d m(m-1)a_r a_{r+2}.
+\]
+Dividing by $(d-1)m^2$ proves \eqref{eq:orig}. The binomial ratios show that this is precisely \eqref{eq:lc}.
+
+It remains to rule out gaps in the support. If a gap exists, choose consecutive positive indices $i<j$ with $j\ge i+2$ and with all the intervening coefficients zero. In particular $i<p$. Lemma \ref{lem:desc} shows that $u(t)=R_i(t)^{1/(p-i)}$ is concave. Here $R_i(0)=a_i>0$, $R_i'(0)=0$, and $R_i(t)>R_i(0)$ for every $t>0$. Hence $u$ extends continuously to zero, has right derivative zero there, and is strictly greater than $u(0)$ at every $t>0$. Concavity extends to $[0,\infty)$ by continuity, and then $(u(t)-u(0))/t\le u'_+(0)=0$, a contradiction. Thus the support is an interval. The case $p=1$ is immediate, since every nonempty subset of $\{0,1\}$ is an interval and $F_a$ is affine.
+\end{proof}
+
+\section{Sufficiency and the Lorentzian interpretation}\label{sec:lorentzian}
+Br\"and\'en--Huh \cite{BH} prove that a bivariate homogeneous polynomial of degree $p$ is Lorentzian exactly when its nonnegative coefficients are ultra log-concave of order $p$ and have no internal zeros (Example 2.26). For degree at least two, they characterize Lorentzian polynomials by $M$-convex support and the one-positive-eigenvalue bound for all quadratic partial derivatives (Theorem 2.25). Their Theorem 2.16 and Proposition 2.33 give root concavity for every nonzero Lorentzian polynomial. The numbers refer to the published 2020 version as well as arXiv:1902.03719v8.
+
+\subsection*{Polarization}
+Let $Q(z,t)=\sum_{k=0}^p b_k z^{p-k}t^k$. Example 2.26 says precisely that $Q$ is Lorentzian under condition (2) of Theorem \ref{thm:coeff}. In Proposition 3.1 of \cite{BH}, use polarization with degree bounds $(p,n)$, which is legitimate since $n\ge p$. It replaces $z^i$ by $\sigma_i(z_1,\ldots,z_p)/\binom pi$ and $t^k$ by $\sigma_k(x_1,\ldots,x_n)/\binom nk$. Then identify all the $z_i$ with $z$, a nonnegative linear substitution allowed by Theorem 2.10. This produces exactly $H$ in \eqref{eq:hom}. Conversely $H$ Lorentzian implies $Q$ Lorentzian by the nonnegative linear substitution $x_1=\cdots=x_n=t$. Thus (2) and (3) are equivalent; the restriction $H^{1/p}|_{z=1}$ gives (1). For $p=1$ the linear case is immediate. This proves the remaining equivalence in Theorem \ref{thm:coeff}.
+
+\section{The known quartic counterexample (T0)}
+\begin{proposition}[Kang's example, independently checked]\label{prop:quartic}
+For $n=p=4$ the polynomial $F=1+2\sigma_1+\sigma_2+2\sigma_3+\sigma_4$ has a concave diagonal fourth root and a nonconcave full fourth root.
+\end{proposition}
+\begin{proof}
+Its diagonal $P_4(t)=1+8t+6t^2+8t^3+t^4$ obeys the exact identity
+\begin{equation}\label{eq:quartic}
+ 3(P_4')^2-4P_4P_4''=144(t^2-1)^2\ge0.
+\end{equation}
+The polynomial is positive on the positive axis, so \eqref{eq:univar} proves the diagonal assertion. On the positive line $(2,t,t,t)$ the restriction of $F$ is
+\[
+ g(t)=5+12t+15t^2+4t^3.
+\]
+At $t=1/10$,
+\[
+ g=\frac{3177}{500},\qquad g'=\frac{378}{25},\qquad g''=\frac{162}{5},\qquad
+ 3(g')^2-4gg''=-\frac{86022}{625}<0.
+\]
+By \eqref{eq:hess}, $(g^{1/4})''(1/10)>0$. This is a strictly interior nonconcavity certificate in the direction $(0,1,1,1)$.
+\end{proof}
+The polynomial and diagonal identity are from Kang \cite[Theorem 1 and Sections 2--3]{Kang}, whose public v1 is dated 28 October 2026 and uses an exact midpoint witness on the same line. The present second-derivative calculation is another verification, not a discovery claim for the counterexample. In particular, the original implication is already false at $n=p=4$.
+
+\section{Proof of the complete order classification}
+\begin{proof}[Proof of Theorem \ref{thm:class} for $p\le3$]
+For $p=1$, $F_a$ is affine. For $p=2$ write $P=b_0+b_1t+b_2t^2$. Its square-root concavity implies by \eqref{eq:univar} that $b_1^2-4b_0b_2\ge0$. This is exactly $c_1^2\ge c_0c_2$, and it excludes the only possible internal gap $b_0,b_2>0,b_1=0$. Theorem \ref{thm:coeff} applies. This case was already proved in \cite[Theorem 3.3]{Lac17}.
+
+For $p=3$ let $P=b_0+b_1t+b_2t^2+b_3t^3$ (with zeros allowed). A direct expansion gives
+\begin{align*}
+ 2(P')^2-3PP''={}&2(b_1^2-3b_0b_2)\\
+ &+2(b_1b_2-9b_0b_3)t+2(b_2^2-3b_1b_3)t^2.
+\end{align*}
+This is nonnegative for all $t>0$ by the assumed concavity. Letting $t\downarrow0$, and then dividing by $t^2$ and letting $t\to\infty$, gives
+\[
+ b_1^2\ge3b_0b_2,\qquad b_2^2\ge3b_1b_3.
+\]
+They are precisely the two inequalities \eqref{eq:lc}. They exclude a single missing intermediate coefficient between two positive coefficients at distance two. The only other possible gap in a sequence indexed by $0,1,2,3$ is $b_0,b_3>0$ and $b_1=b_2=0$. In that case the displayed polynomial is $-18b_0b_3t<0$, impossible. The support is an interval, so Theorem \ref{thm:coeff} proves full concavity. All limiting arguments use polynomial expressions and remain valid when $b_3=0$ or $b_0=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:class} for $p\ge4$]
+First note that the positive concave function $P_4^{1/4}$ from Proposition \ref{prop:quartic} has a concave power $P_4^{1/p}$ for all $p\ge4$, since $4/p\le1$. Thus one can already use $P_4$ with trailing zero coefficients for any $p$. We prove the stronger full-degree assertion with \eqref{eq:family}.
+
+Let $q=p-4$ and $\varepsilon=1/(10p)$. Write $P_p=P_4(1+\varepsilon t)^q$. Its degree is $p$ and every coefficient $b_k=[t^k]P_p$ is positive: each $0\le k\le p=4+q$ is the sum of an index in $[0,4]$ and one in $[0,q]$, and the factors have strictly positive coefficients on these intervals. We have
+\[
+ P_p^{1/p}=(P_4^{1/4})^{4/p}(1+\varepsilon t)^{q/p}.
+\]
+For $\alpha\in(0,1)$, the map $G(u,v)=u^\alpha v^{1-\alpha}$ on $(0,\infty)^2$ is coordinatewise increasing and concave, since its directional second derivative in direction $(s,t)$ is
+\[
+ -\alpha(1-\alpha)G(u,v)(s/u-t/v)^2\le0.
+\]
+Its composition with two positive concave functions is concave (apply their Jensen inequalities, monotonicity of $G$, then Jensen for $G$). The cases $\alpha=0,1$ are projections. This proves the diagonal concavity, including $p=4$.
+
+We now show strict failure of the coefficient criterion at $k=2$. The coefficients satisfy
+\[
+ b_1=8+q\varepsilon\ge8,\qquad
+ b_2=6+8q\varepsilon+\binom q2\varepsilon^2
+ \le6+\frac45+\frac1{200}=\frac{1361}{200}<8,
+ \qquad b_3\ge8.
+\]
+Here $q\varepsilon\le1/10$ and $\binom q2\le q^2/2$ (also for $q=0,1$, with the usual zero binomial coefficient). Hence $b_2^2< b_1b_3$. But \eqref{eq:lc} at $2$ requires
+\[
+ b_2^2\ge \frac{\binom p2^2}{\binom p1\binom p3} b_1b_3
+ =\frac{3(p-1)}{2(p-2)}b_1b_3,
+\]
+whose factor exceeds $1$ for all $p\ge4$. It is therefore violated strictly. By the necessity in Theorem \ref{thm:coeff}, $F_a^{1/p}$ is not concave in every dimension $n\ge p$ with the coefficients in \eqref{eq:family}. The same inequality holds for the trailing-zero version $P_4$, since $6^2<8^2$. All parameters and coefficients of \eqref{eq:family} are rational. This completes the proof.
+\end{proof}
+
+\section{Relation to earlier results}
+The coefficient sufficiency and the Lorentzian equivalence are direct applications of \cite{BH}; they are not new preservation theorems. The necessity argument combines standard perspective and multi-affine limiting facts, with the derivative-chain background in \cite{Gurvits}. Its role here is to obtain an explicit criterion for this symmetric family, retaining the prescribed exponent when the actual degree drops. The quadratic case is due to Lachaume \cite{Lac17}, and the quartic refutation is due to Kang \cite{Kang}. The additional conclusions presented here are the cubic completion, the resulting sharp threshold, and the uniform full-degree family obtained from Kang's seed. No assertion of worldwide publication priority for these conclusions is made.
+
+Li--Ren--Wang \cite[Condition (C), Lemmas 14 and 17]{LRW} give a real-rootedness-based sufficient condition for root concavity of elementary-symmetric sums, together with quotient-concavity results. That sufficient class is different from the criterion here. For example, for $n=p=3$,
+\[
+ F=2+4\sigma_1+6\sigma_2+9\sigma_3
+\]
+meets \eqref{eq:lc}, whereas $P(t)=2+12t+18t^2+9t^3$ has discriminant $-972<0$ and is not real-rooted. This diagonal is the case $\theta=9$ in \cite[Example 2.3]{BH}. Thus the real-rooted diagonal condition cannot be necessary for this positive-orthant root concavity. The lemma numbers above refer to the published 2019 version; its Lemma 17 is Lemma 18 in the 2017 preprint.
+
+Related Newton--Maclaurin inequalities for linear combinations of elementary symmetric means appear in \cite{Ren,HRW,BRGG}. Those compare neighboring indices of symmetric means or combinations. They should be distinguished from concavity in every vector direction of a single fixed-exponent function, which is the question here. The construction results in \cite[Theorem 4.17 and Section 5]{ARR} give further background on concave functions built from products and symmetric sums.
+
+\section{Scope and verification status}
+The integer-order question and the coefficient membership problem for the nonnegative class in \eqref{eq:notation} are both settled by these theorems. Constants, one nonzero coefficient, all endpoint degeneracies, and equality in the coefficient inequalities are included. In particular, a support gap is a genuine additional obstruction; it cannot be suppressed by quoting only adjacent log-concavity. The equivalence with the homogenization uses the special symmetric multi-affine class, with the prescribed root exponent, rather than ordinary log-concavity of an arbitrary nonhomogeneous polynomial. The Lorentzian sufficiency is a direct application of existing theory; the necessity uses perspective and multi-affine degree descent. The quartic refutation and the quadratic case are known. The cubic conclusion and the full-degree family are elementary consequences of the criterion and the known quartic, and their independent publication priority has not been established. No conclusion about arbitrary noninteger root exponents, general non-symmetric polynomials, or the negative-coefficient setting is asserted.
+
+\paragraph{AI assistance and verification.}
+AI systems assisted the mathematical exploration, drafting, literature checks and proof audits. Separate agent roles reconstructed the arguments and checked exact polynomial identities; these checks are not external human peer review. The statements in this note have not been verified in Lean. The proofs above and in the appendices are analytic and use no numerical-search assumption.
+
+\appendix
+\section{A self-contained sufficiency proof}\label{sec:spectral}
+The following local spectral argument is a specialization of the normalized-Hessian approach in the theory of log-concave polynomials; see \cite[Theorem 2.16 and its proof, pp. 21--22 of v3]{ALOV2} and \cite[Theorem 3.2]{ALOV3}. We include all steps required for the present class so that no general Lorentzian theorem is needed for the coefficient criterion itself.
+
+\begin{lemma}[Homogeneous Hessian criterion]\label{lem:inertia}
+Let $h$ be positive and homogeneous of degree $d\ge2$ on the positive orthant, and $C^2$ there. At a point $w>0$, $\Hess(h^{1/d})(w)\preceq0$ if and only if $\Hess h(w)$ has exactly one positive eigenvalue, counted with multiplicity.
+\end{lemma}
+\begin{proof}
+Let $K=\Hess h(w)$ and $g=\nabla h(w)$. Euler's identities give $Kw=(d-1)g$ and $w^TKw=d(d-1)h(w)>0$. If $K$ has at most one positive eigenvalue, $K$ is nonpositive on the $K$-orthogonal complement of $w$: a positive direction there would give a two-dimensional positive subspace. For any $v$, set $v_0=v-(v^TKw)/(w^TKw)\,w$. Then
+\[
+ v^TKv-\frac{(v^TKw)^2}{w^TKw}=v_0^TKv_0\le0.
+\]
+By Euler's identities this is $v^TKv\le (d-1)(g^Tv)^2/(d h(w))$, giving the Hessian assertion by \eqref{eq:hess}. Conversely this inequality implies that $K$ is nonpositive on $g^\perp$ and hence has at most one positive eigenvalue. Euler's identity supplies at least one.
+\end{proof}
+
+\begin{lemma}[Spectral lifting]\label{lem:lift}
+Let $h$ be a nonzero homogeneous polynomial of degree $d\ge3$ with nonnegative coefficients. Delete variables on which $h$ does not depend. Suppose the graph whose vertices are the remaining variables and whose edges $i\ne j$ satisfy $\partial_i\partial_j h\not\equiv0$ is connected (a singleton is connected). If every nonzero first derivative $(\partial_i h)^{1/(d-1)}$ is concave on the positive orthant, then $h^{1/d}$ is concave there.
+\end{lemma}
+\begin{proof}
+Fix $w>0$. In the active variables write $h_i=\partial_i h(w)>0$ and $K=\Hess h(w)$. Each first derivative has a root-concave Hessian by hypothesis, so \eqref{eq:hess} yields, with $e_i$ the coordinate unit vector,
+\[
+ \Hess(\partial_i h)(w)\preceq
+ \frac{d-2}{(d-1)h_i}(Ke_i)(Ke_i)^T.
+\]
+Euler applied to each second derivative gives $\sum_i w_i\Hess(\partial_i h)(w)=(d-2)K$. Summation of the preceding inequalities and division by $d-2>0$ give
+\[
+ K\preceq\frac1{d-1}K D K,\qquad D=\diag(w_i/h_i).
+\]
+The symmetric matrix $B=D^{1/2}KD^{1/2}/(d-1)$ thus satisfies $B\preceq B^2$. Its entries are nonnegative. For $u_i=\sqrt{w_i h_i}>0$, we have $D^{1/2}u=w$, and Euler gives $Bu=u$. For every real vector $v$,
+\[
+ v^T(I-B)v=\frac12\sum_{i,j}B_{ij}u_i u_j
+ \left(\frac{v_i}{u_i}-\frac{v_j}{u_j}\right)^2\ge0.
+\]
+Since the graph is connected and all its edges have positive weight at $w$, equality holds only when $v$ is a multiple of $u$. Therefore all eigenvalues of $B$ are at most $1$, and $1$ is simple. But $B\preceq B^2$ implies $\lambda\le\lambda^2$ for each eigenvalue, so any positive eigenvalue must be $1$. By congruence, $K$ has exactly one positive eigenvalue. Deleted variables contribute zero Hessian rows and columns and do not affect this conclusion. Lemma \ref{lem:inertia} completes the proof.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem \ref{thm:coeff}]
+Prove the homogeneous assertion for the entire class
+\[
+ h(z,y)=\sum_{j=0}^d A_j z^{d-j}\sigma_j(y),\quad m=\dim y\ge d\ge1,
+ \quad C_j=\frac{\binom mj}{\binom dj}A_j,
+\]
+where $A_j\ge0$ are not all zero, $\{j:C_j>0\}$ is an interval, and $C_j^2\ge C_{j-1}C_{j+1}$. We show that $h^{1/d}$ is concave by induction on $d$. For $d=1$ this is linear. For $d=2$, write $h=A_0z^2+A_1z\sigma_1+A_2\sigma_2$. On the $m-1$ dimensional subspace of $y$ perpendicular to the all-ones vector, the Hessian has eigenvalue $-A_2\le0$. On the remaining two-dimensional subspace it has matrix
+\[
+ \begin{pmatrix}2A_0&\sqrt m A_1\\ \sqrt m A_1&(m-1)A_2\end{pmatrix}.
+\]
+Its determinant is nonpositive exactly when $m A_1^2\ge2(m-1)A_0 A_2$, which follows from $C_1^2\ge C_0C_2$. Thus there is at most one positive eigenvalue; positivity and Euler ensure exactly one. Lemma \ref{lem:inertia} applies, including the degenerate cases.
+
+Let $d\ge3$. For the derivative in $z$, the new coefficients are $(d-j)A_j$ for $0\le j\le d-1$, and their normalized sequence equals $d C_j$ by the binomial identity. For the derivative in any $y_i$, multi-affinity gives the coefficients $A_{j+1}$ in $m-1$ variables and degree $d-1$, with normalized sequence $(d/m) C_{j+1}$. These are truncated interval-supported log-concave sequences, multiplied by positive constants. Each derivative is either zero or satisfies the induction hypothesis (and any omitted variable is immaterial). It remains to verify the connectivity required in Lemma \ref{lem:lift}.
+
+If only $z$ is active, the graph is a singleton. If $z$ is inactive, only the term $j=d$ can be present, and all $m$ variables $y_i$ are mutually adjacent because $d\ge2$ and $m\ge d$. Otherwise both $z$ and the $y_i$ are active. Interval support guarantees a positive coefficient with $1\le j\le d-1$: if there is none, only indices $0,d$ can be positive, and both must be positive, contradicting interval support. For this index, $z$ has an edge to every $y_i$. The graph is therefore connected in all cases. Lemma \ref{lem:lift} proves the induction step.
+
+Taking $m=n,d=p,A_j=a_j$ proves $H^{1/p}$ concave. Its restriction $z=1$ proves $F_a^{1/p}$ concave. Notice that the induction works directly with zero coefficients and non-strict inequalities; no limiting argument in coefficient space is used.
+\end{proof}
+
+\section{Direct support and quadratic-derivative check}\label{sec:direct}
+For completeness, the second Lorentzian route can be checked without polarization. The exponent support of $H$ is
+\[
+ \{(p-|S|,\mathbf 1_S): S\subseteq[n],\ |S|\in I\}.
+\]
+Let $\alpha,\beta$ correspond to $S,T$, respectively, and take an index $i$ with $\alpha_i>\beta_i$. For $i=0$ (the $z$-coordinate), $|S|<|T|$; choose $j\in T\setminus S$ and move this element from $T$ to $S$. The two resulting sizes remain in $I$. For $i\ge1$, $i\in S\setminus T$. If $T\setminus S$ is nonempty, exchange $i$ with any $j$ there, preserving the sizes. If $T\subset S$, choose $j=0$; moving $i$ from $S$ to $T$ again keeps both sizes between $|T|$ and $|S|$. In every case $\alpha_j<\beta_j$ and both exchanged exponent vectors are in the support. This is the required $M$-convex exchange axiom.
+
+For $p\ge2$, a partial derivative of total order $p-2$ with a repeated differentiation in any $x_i$ is zero. Otherwise it differentiates in $r$ distinct $x_i$ and $p-r-2$ times in $z$, with $0\le r\le p-2$. Writing $m=n-r\ge2$ for the number of remaining $x$-variables, the derivative is
+\[
+ A z^2+B z\sigma_1(y)+C\sigma_2(y),\qquad
+ A=\frac{(p-r)!}{2}a_r,\quad B=(p-r-1)!a_{r+1},\quad C=(p-r-2)!a_{r+2}.
+\]
+The Hessian on the remaining variables has eigenvalue $-C$ on the $m-1$ transverse directions and the two-by-two block from Appendix~\ref{sec:spectral}, with $A,B,C$ in place of $A_0,A_1,A_2$. Its trace is nonnegative, so at most one positive eigenvalue is equivalent to
+\[
+ mB^2\ge 2(m-1)AC.
+\]
+This remains true if any coefficients vanish, including the zero quadratic. Canceling positive factorials gives exactly \eqref{eq:orig} at $k=r+1$. Theorem 2.25 of \cite{BH} gives the desired Lorentzian condition. This calculation also shows explicitly why no extra strict positivity assumption is needed.
+
+\begin{thebibliography}{99}
+\bibitem{AIM} AIM, Problem 939, \emph{Diagonal concavity for sums of elementary symmetric polynomials}, fixed commit \texttt{b2ec0fac559f532fc0ed04fce81deea0ce07c68b}.
+\href{https://github.com/MColbrook/AIM/blob/b2ec0fac559f532fc0ed04fce81deea0ce07c68b/problems/939-diagonal-concavity-for-sums-of-elementary-symmetric-polynomials.md}{Problem statement}.
+\bibitem{Lac17} X. Lachaume, \emph{On the concavity of a sum of elementary symmetric polynomials}, \href{https://arxiv.org/abs/1712.10327}{arXiv:1712.10327v1}, 12 December 2017.
+\bibitem{Lac18} X. Lachaume, \emph{The constraint equations of Lovelock gravity theories: a new $\sigma_k$-Yamabe problem}, J. Math. Phys. \textbf{59} (2018), 072501. \href{https://doi.org/10.1063/1.5023758}{doi:10.1063/1.5023758}; \href{https://arxiv.org/abs/1712.04528}{arXiv:1712.04528v2}.
+\bibitem{BH} P. Br\"and\'en and J. Huh, \emph{Lorentzian polynomials}, Ann. of Math. \textbf{192} (2020), 821--891. \href{https://doi.org/10.4007/annals.2020.192.3.4}{doi:10.4007/annals.2020.192.3.4}; \href{https://arxiv.org/abs/1902.03719v8}{arXiv:1902.03719v8}.
+\bibitem{ALOV2} N. Anari, K. Liu, S. Oveis Gharan and C. Vinzant, \emph{Log-concave polynomials II: High-dimensional walks and an FPRAS for counting bases of a matroid}, Ann. of Math. \textbf{199} (2024), 259--299; \href{https://arxiv.org/abs/1811.01816v3}{arXiv:1811.01816v3} (2019).
+\bibitem{ALOV3} N. Anari, K. Liu, S. Oveis Gharan and C. Vinzant, \emph{Log-concave polynomials III: Mason's ultra-log-concavity conjecture for independent sets of matroids}, \href{https://arxiv.org/abs/1811.01600}{arXiv:1811.01600v1} (2018).
+\bibitem{Kang} M. Kang, \emph{Positive diagonal concavity does not imply concavity for elementary-symmetric sums}, \href{https://mathdb.com/pdf/2610.00776v1}{MathDB 2610.00776v1}, 28 October 2026 (online preprint).
+\bibitem{Gurvits} L. Gurvits, \emph{On multivariate Newton-like inequalities}, \href{https://arxiv.org/abs/0812.3687v3}{arXiv:0812.3687v3}, 14 May 2009 (version metadata).
+\bibitem{LRW} C. Li, C. Ren and Z. Wang, \emph{Curvature estimates for convex solutions of some fully nonlinear Hessian-type equations}, Calc. Var. Partial Differential Equations \textbf{58} (2019), Article 188. \href{https://doi.org/10.1007/s00526-019-1623-z}{doi:10.1007/s00526-019-1623-z}; preprint \href{https://arxiv.org/abs/1705.09891v1}{arXiv:1705.09891v1}.
+\bibitem{Ren} C. Ren, \emph{A general form of Newton--Maclaurin type inequalities}, \href{https://arxiv.org/abs/2501.07613v1}{arXiv:2501.07613v1} (2025).
+\bibitem{HRW} S. Hu, C. Ren and Z. Wang, \emph{Newton--Maclaurin type inequalities for linear combinations of elementary symmetric functions}, \href{https://arxiv.org/abs/2410.13913v1}{arXiv:2410.13913v1} (2024).
+\bibitem{BRGG} C. Bautista-Ramos, C. Guill\'en-Galv\'an and P. G\'omez-Salgado, \emph{Newton-like inequalities for linear combinations}, Math. Inequal. Appl. \textbf{28} (2025), 95--98. \href{https://doi.org/10.7153/mia-2025-28-06}{doi:10.7153/mia-2025-28-06}.
+\bibitem{ARR} D. Andrica, S. R\u{a}dulescu and M. R\u{a}dulescu, \emph{Some New Methods for Generating Convex Functions}, in \emph{Differential and Integral Inequalities}, pp. 135--229 (2019). \href{https://doi.org/10.1007/978-3-030-27407-8_4}{doi:10.1007/978-3-030-27407-8\_4}.
+\end{thebibliography}
+\end{document}
